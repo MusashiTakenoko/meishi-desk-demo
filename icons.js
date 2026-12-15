@@ -1,0 +1,40 @@
+// Line icons on a common 24px grid.
+const outlines = {
+  cards:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="2"/><path d="M5.6 16a3 3 0 0 1 5.8 0M14.5 10H18m-3.5 4h3"/>',
+  star:'<path d="m12 2.7 2.94 5.91 6.56.96-4.75 4.63 1.13 6.54L12 17.65l-5.88 3.09 1.13-6.54L2.5 9.57l6.56-.96z"/>',
+  clock:'<circle cx="12" cy="12" r="9.3"/><path d="M12 6.7v5.6l3.8 2.2"/>',
+  building:'<path d="M2 21h20M4 21V4q0-1 1-1h9q1 0 1 1v17m0-12h4q1 0 1 1v11M8 7h3m-3 4h3m-3 4h3M9.5 21v-2"/>',
+  download:'<path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
+  upload:'<path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
+  trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1.1 13q.1 2 2 2H16q1.8 0 2-2l1-13M10 10.5V17m4-6.5V17"/>',
+  settings:'<circle cx="12" cy="12" r="3.2"/><path d="m9.5 4 .7-2h3.6l.8 2.1 2 .9 2.1-.8 2.4 2.6-.9 2 .9 2 1.2.6v2.3l-1.9.8-.9 2 .7 2-2.6 2.4-1.9-.9-2 .9-.6 1.1h-3l-.8-1.9-2-.9-2 .8-2.5-2.6.9-2-.9-2-1.2-.6V10l2-.8.9-2-.7-1.9 2.5-2.4 2 .9z" transform="rotate(5,12,12) scale(.95)" transform-origin="12 12"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/>',
+  plus:'<path d="M12 4v16M4 12h16"/>',
+  close:'<path d="m6 6 12 12m0-12L6 18"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  prev:'<path d="m15 6-6 6 6 6"/>',
+  next:'<path d="m9 6 6 6-6 6"/>',
+  back:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
+  filter:'<path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/>',
+  sort:'<path d="M3 5h12M3 10h9M3 15h6M17.5 8v12m-3.5-3.5 3.5 3.5 3.5-3.5"/>',
+  grid:'<g fill="currentColor" stroke="none"><rect x="2.5" y="2.5" width="8" height="8" rx="1.5"/><rect x="13.5" y="2.5" width="8" height="8" rx="1.5"/><rect x="2.5" y="13.5" width="8" height="8" rx="1.5"/><rect x="13.5" y="13.5" width="8" height="8" rx="1.5"/></g>',
+  list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4" stroke-width="2.2"/>',
+  more:'<g fill="currentColor" stroke="none"><circle cx="4.7" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19.3" cy="12" r="1.9"/></g>',
+  calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18"/>',
+  edit:'<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/>',
+  phone:'<path d="m4 3 4 .2 2 5-2.4 2.3q1.9 4.1 6 6l2.4-2.4 4.9 2 .1 3.9q0 2-3.5 1.5A19 19 0 0 1 2.5 6Q2 3 4 3Z"/>',
+  mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5V4q0-1-1-1H5Q3 3 3 5v9q0 1 1 1h1"/>',
+  restore:'<path d="M3 10a9 9 0 1 1 1.8 7M3 4v6h6"/>',
+  pin:'<path d="M20 10q0 4-8 12Q4 14 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  zoom:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5M7 10.5h7M10.5 7v7"/>',
+  camera:'<path d="M5 7h2l2-3h6l2 3h2q3 0 3 3v8q0 2-2 2H4q-2 0-2-2v-8q0-3 3-3Z"/><circle cx="12" cy="13" r="4"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+};
+function icon(name) {
+  return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (outlines[name] || '') + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));

@@ -1,0 +1,141 @@
+dialog.editor {
+  width: 876px;
+  max-width: calc(100vw - 36px);
+  max-height: none;
+  overflow: hidden;
+}
+#editContact {
+  display: flex;
+  flex-direction: column;
+  max-height: min(90dvh, 950px);
+}
+#editContact .dialog-head, #editContact .dialog-foot { flex: none }
+.editor-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: .9fr 1fr;
+  gap: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px;
+}
+.editor-media, .editor-fields, .editor-extra, .editor .field { min-width: 0 }
+.editor-fields {
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 13px;
+}
+.editor-fields .wide { grid-column: 1 / -1 }
+.editor .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 550 }
+.editor .field input, .editor .field textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #d7deea;
+  background: white;
+  color: var(--text);
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 400;
+  resize: vertical;
+}
+.editor .field input:focus, .editor .field textarea:focus {
+  outline: 0;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #245fee1a;
+}
+.editor-note, #photoState, #scanOutput, .editor-drop > span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+.editor .dialog-foot .primary { min-width: 100px }
+.editor-media .btn { font-size: 13px; padding: 0 12px; gap: 6px; height: 37px; flex: none }
+.editor-drop, .editor-photo {
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.editor-drop {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 226px;
+  padding: 18px 10px;
+  border: 1.5px dashed #a6bada;
+  background: #f6f9ff;
+}
+.editor-drop .row { justify-content: center }
+.editor-drop > .ic { width: 40px; height: 40px; color: var(--blue); stroke-width: 1.4 }
+.editor-drop strong { font-size: 15px; font-weight: 600 }
+.editor-drop .drop-small { display: none }
+.editor-photo img, .editor-photo video {
+  width: 100%;
+  max-height: 38dvh;
+  object-fit: contain;
+  display: block;
+}
+.editor-photo video { min-height: 165px; background: #182338 }
+.editor-tools { gap: 6px; margin-top: 9px }
+.editor-tools .icon-btn { width: 28px }
+.editor-tools .ic { width: 17px }
+#photoZone.drag { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 10px }
+#photoState:not(:empty), #scanOutput:not([hidden]) { margin-top: 10px }
+#photoState progress { flex: 1; min-width: 25px; accent-color: var(--blue) }
+#scanOutput summary { color: var(--blue); cursor: pointer }
+#scanOutput pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: var(--text);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 10px;
+}
+.editor-extra { margin-top: 20px; display: grid; gap: 16px }
+#editTags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 6px }
+#editTags button {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#editTags button:hover { border-color: var(--blue) }
+#editTags button[aria-pressed="true"] { color: var(--blue); border-color: #a9c4fd; background: #ebf2ff }
+#editWarning { color: #8a4f09; background: #fff6e7; padding: 9px 24px; font-size: 13px; overflow-wrap: anywhere }
+@media (min-width: 781px) and (max-height: 900px) {
+  #editContact { max-height: calc(100dvh - 36px) }
+  #editContact .dialog-head, #editContact .dialog-foot { padding-block: 11px }
+  .editor-body { padding-block: 16px }
+  .editor-fields { gap: 9px 12px }
+  .editor .field { gap: 4px }
+  .editor .field input { min-height: 36px; padding-block: 6px }
+  .editor .field textarea { height: 61px }
+}
+@media (max-width: 780px) {
+  .editor-body { display: flex; flex-direction: column; gap: 18px; padding: 16px }
+  .editor-body > *, .editor-media > * { flex-shrink: 0 }
+  .editor-media { display: contents }
+  .editor-extra { order: 1; margin: 0 }
+  #photoState:empty { display: none }
+  #photoState:not(:empty), #scanOutput:not([hidden]) { margin: 0 }
+  .editor-drop { min-height: 160px; padding: 14px 4px; gap: 8px }
+  .editor-drop > .ic { width: 32px; height: 32px }
+  .editor-drop .drop-wide { display: none }
+  .editor-drop .drop-small { display: inline; font-size: 14px }
+  .editor .field input, .editor .field textarea { font-size: 16px }
+  #editContact .dialog-head, #editContact .dialog-foot { padding: 12px 16px }
+}
+@media (max-width: 520px) {
+  dialog.editor { width: 100%; max-width: none; margin: 0; border-radius: 0 }
+  #editContact { height: 100dvh; max-height: none }
+  #editContact .dialog-foot { padding-bottom: max(12px, env(safe-area-inset-bottom)) }
+  #editContact .dialog-foot .btn { flex: 1 }
+  .editor-media .btn { padding: 0 9px }
+}
